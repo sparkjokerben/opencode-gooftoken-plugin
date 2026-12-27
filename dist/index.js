@@ -568,6 +568,13 @@ async function provisionAccount(grant, deps = {}) {
 	};
 }
 // ../gooftoken-harness-core/src/models.ts
+var MODEL_TYPES = [
+	"text",
+	"image",
+	"video",
+	"decision",
+	"embedding"
+];
 function isDict$2(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -602,8 +609,10 @@ async function fetchGatewayModels(gatewayBaseUrl, apiKey, options = {}) {
 		seen.add(id);
 		const capabilities = isDict$2(row.capabilities) ? row.capabilities : void 0;
 		const modalities = isDict$2(row.modalities) ? row.modalities : void 0;
+		const rawModelType = readString$3(row.model_type);
 		out.push({
 			id,
+			modelType: MODEL_TYPES.find((modelType) => modelType === rawModelType),
 			baseModel: readString$3(row.base_model) ?? readString$3(row.baseModel) ?? id,
 			grade: readNumber$1(row.grade) ?? 0,
 			gradeSuffix: readString$3(row.grade_suffix) ?? readString$3(row.gradeSuffix) ?? "",

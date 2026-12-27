@@ -619,8 +619,10 @@ async function fetchGatewayModels(gatewayBaseUrl, apiKey, options = {}) {
 		seen.add(id);
 		const capabilities = isDict$2(row.capabilities) ? row.capabilities : void 0;
 		const modalities = isDict$2(row.modalities) ? row.modalities : void 0;
+		const rawModelType = readString$2(row.model_type);
 		out.push({
 			id,
+			modelType: MODEL_TYPES.find((modelType) => modelType === rawModelType),
 			baseModel: readString$2(row.base_model) ?? readString$2(row.baseModel) ?? id,
 			grade: readNumber$1(row.grade) ?? 0,
 			gradeSuffix: readString$2(row.grade_suffix) ?? readString$2(row.gradeSuffix) ?? "",
@@ -728,7 +730,16 @@ function modelContextWindow(model) {
 function modelMaxOutputTokens(model) {
 	return model.maxOutputTokens ?? 64e3;
 }
-var init_models = __esmMin((() => {}));
+var MODEL_TYPES;
+var init_models = __esmMin((() => {
+	MODEL_TYPES = [
+		"text",
+		"image",
+		"video",
+		"decision",
+		"embedding"
+	];
+}));
 // ../gooftoken-harness-core/src/usage.ts
 init_models();
 function isDict$1(value) {

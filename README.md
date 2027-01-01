@@ -65,8 +65,8 @@ opencode plugin add opencode-gooftoken-plugin
 | `search` | `true` | 注册 GoofToken 搜索 provider 与工具 |
 | `autoDefaultModel` | `true` | 把核心状态里的默认模型应用到 OpenCode |
 | `statePath` | `~/.gooftoken/opencode/state.json` | 核心状态文件 |
-| `issuerUrl` | `https://www.gooftoken.cloud` | OIDC issuer |
-| `gatewayUrl` | `https://code.gooftoken.cloud` | 网关地址 |
+| `issuerUrl` | `https://www.gooftoken.com` | OIDC issuer |
+| `gatewayUrl` | `https://code.gooftoken.com` | 网关地址 |
 | `clientId` | `opencode-gooftoken-plugin` | OIDC client_id |
 
 `issuerUrl` / `gatewayUrl` 只允许 HTTPS；`http` 仅接受 loopback，便于本地开发。

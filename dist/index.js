@@ -6,8 +6,8 @@ import { dirname } from "node:path";
 import "node:child_process";
 import "node:readline";
 // ../gooftoken-harness-core/src/constants.ts
-var GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud";
-var GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud";
+var GOOFTOKEN_ISSUER = "https://www.gooftoken.com";
+var GOOFTOKEN_GATEWAY = "https://code.gooftoken.com";
 var GOOFTOKEN_SEARCH_MODEL = "gt-search";
 var HARNESS_CLIENT_IDS = {
 	dsh: "dsh-gooftoken-plugin",

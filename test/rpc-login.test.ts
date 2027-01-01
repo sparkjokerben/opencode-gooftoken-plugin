@@ -34,7 +34,7 @@ describe('OpenCode RPC login flow', () => {
     const start = await handlers.loginStart({})
     expect(start).toEqual({
       text: expect.stringContaining('ABCD-EFGH'),
-      authorizationUrl: 'https://www.gooftoken.cloud/oidc/device?user_code=ABCD-EFGH',
+      authorizationUrl: 'https://www.gooftoken.com/oidc/device?user_code=ABCD-EFGH',
       userCode: 'ABCD-EFGH',
       expiresAt: expect.any(Number),
       intervalMs: 1000,

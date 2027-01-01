@@ -18,7 +18,7 @@ describe('device authorization adapter', () => {
     const authorization = await beginDeviceAuthorization(service)
     const deviceRequest = fake.requests.find(request => request.url.includes('/oidc/oauth2/device_authorization'))
     expect(new URLSearchParams(deviceRequest?.body ?? '').get('client_id')).toBe('opencode-gooftoken-plugin')
-    expect(authorization.url).toBe('https://www.gooftoken.cloud/oidc/device?user_code=ABCD-EFGH')
+    expect(authorization.url).toBe('https://www.gooftoken.com/oidc/device?user_code=ABCD-EFGH')
     expect(authorization.instructions).toContain('ABCD-EFGH')
     expect(authorization.mode).toBe('auto')
     expect(authorization.expiresAt).toBeGreaterThan(Date.now())

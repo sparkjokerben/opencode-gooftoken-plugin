@@ -64,13 +64,13 @@ describe('OpenCode adapter', () => {
 
   it('builds device authorization challenges and instructions in Chinese', () => {
     const challenge: LoginChallenge = {
-      authorizationUrl: 'https://www.gooftoken.cloud/oidc/device?user_code=ABCD-EFGH',
+      authorizationUrl: 'https://www.gooftoken.com/oidc/device?user_code=ABCD-EFGH',
       userCode: 'ABCD-EFGH',
       expiresAt: 123,
       intervalMs: 5000,
     }
     const authorization = buildDeviceAuthorization(challenge, async () => toOAuthCredential(
-      { issuer: 'https://www.gooftoken.cloud', clientId: 'cid', accessToken: 'at', refreshToken: 'rt', expiresAt: 1 },
+      { issuer: 'https://www.gooftoken.com', clientId: 'cid', accessToken: 'at', refreshToken: 'rt', expiresAt: 1 },
       { key: 'sk-test', gatewayBaseUrl: 'https://gateway.test', source: 'auto' },
     ))
     expect(authorization).toMatchObject({
@@ -86,7 +86,7 @@ describe('OpenCode adapter', () => {
 
   it('maps provisioned key into an OAuth credential without leaking the key into metadata', () => {
     const credential = toOAuthCredential(
-      { issuer: 'https://www.gooftoken.cloud', clientId: 'cid', accessToken: 'at', refreshToken: 'rt-1', expiresAt: 1 },
+      { issuer: 'https://www.gooftoken.com', clientId: 'cid', accessToken: 'at', refreshToken: 'rt-1', expiresAt: 1 },
       {
         key: 'sk-secret',
         gatewayBaseUrl: 'https://gateway.test',

@@ -20,8 +20,8 @@ function clientIdForHarness(harness) {
 }
 var GOOFTOKEN_ISSUER, GOOFTOKEN_GATEWAY, GOOFTOKEN_SEARCH_MODEL, HARNESS_CLIENT_IDS, DEVICE_AUTHORIZATION_PATH, TOKEN_PATH, REVOKE_PATH, USERINFO_PATH, PROVISION_PATH, DEFAULT_SCOPES;
 var init_constants = __esmMin((() => {
-	GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud";
-	GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud";
+	GOOFTOKEN_ISSUER = "https://www.gooftoken.com";
+	GOOFTOKEN_GATEWAY = "https://code.gooftoken.com";
 	GOOFTOKEN_SEARCH_MODEL = "gt-search";
 	HARNESS_CLIENT_IDS = {
 		dsh: "dsh-gooftoken-plugin",

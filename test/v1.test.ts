@@ -49,7 +49,7 @@ describe('OpenCode 1 compatibility entry', () => {
     const method = hooks.auth.methods[0] as { authorize: () => Promise<{ url: string; instructions: string; method: string }> }
     const result = await method.authorize()
     expect(result).toMatchObject({
-      url: 'https://www.gooftoken.cloud/oidc/device?user_code=ABCD-EFGH',
+      url: 'https://www.gooftoken.com/oidc/device?user_code=ABCD-EFGH',
       method: 'auto',
     })
     expect(result.instructions).toContain('ABCD-EFGH')

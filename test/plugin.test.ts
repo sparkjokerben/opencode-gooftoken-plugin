@@ -27,7 +27,7 @@ describe('OpenCode 2 server plugin wiring', () => {
       name: 'GoofToken',
       activation: 'auto',
       package: '@opencode/ai/providers/openai-compatible',
-      settings: { baseURL: 'https://code.gooftoken.cloud/v1' },
+      settings: { baseURL: 'https://code.gooftoken.com/v1' },
     })
     expect(calls.provider.models).toEqual([])
     expect(calls.namespace).toEqual({ name: 'gooftoken', description: expect.any(String) })

@@ -1,4 +1,3 @@
-/** Runtime stand-ins used by Vitest; the real modules are supplied by OpenCode. */
 export const Plugin = {
   define: <T>(input: T): T => input,
 }

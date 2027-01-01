@@ -1,4 +1,3 @@
-/** OpenCode 2 TUI 插件：/gooftoken 命令查看状态/额度、刷新目录、切换模型与搜索。 */
 import { Plugin } from '@opencode/plugin/tui'
 import { TUI_COMMAND_ID, TUI_PLUGIN_ID } from './constants.js'
 import { GoofTokenRpc } from './rpc.js'

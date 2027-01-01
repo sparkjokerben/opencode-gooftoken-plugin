@@ -2,7 +2,6 @@ import { l as TUI_COMMAND_ID, u as TUI_PLUGIN_ID } from "./chunks/constants-DVVh
 import { GoofTokenRpc } from "./rpc.js";
 import { Plugin } from "@opencode/plugin/tui";
 // src/tui.ts
-/** OpenCode 2 TUI 插件：/gooftoken 命令查看状态/额度、刷新目录、切换模型与搜索。 */
 var HELP = "用法：/gooftoken [status|usage|models|refresh|search <关键词>]";
 function failText(error) {
 	return error instanceof Error ? error.message : String(error);

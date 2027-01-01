@@ -1,4 +1,3 @@
-/** 设备授权登录与 provision 适配；通过结构接口便于用真实核心服务 + mock fetch 测试。 */
 import type {
   Credentials,
   GatewayModel,

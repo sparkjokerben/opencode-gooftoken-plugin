@@ -1,4 +1,3 @@
-/** OpenCode 2 配置形状的纯映射；不依赖 OpenCode 运行时，便于单测。 */
 import {
   defaultModelSelection,
   formatLoginChallenge,
@@ -118,7 +117,6 @@ export function buildModelOverlays(models: readonly GatewayModel[]): OpenCodeMod
   return models.map(toModelOverlay)
 }
 
-/** 返回 OpenCode 默认模型 ID；没有可用的核心选择时为 undefined。 */
 export function resolveDefaultModel(
   catalog: readonly GatewayModel[],
   selection: ModelSelection | undefined,
@@ -129,7 +127,6 @@ export function resolveDefaultModel(
   return selection.ids.find(id => available.has(id))
 }
 
-/** 首次登录后推荐档位；目录为空时返回 undefined。 */
 export function recommendedSelection(catalog: readonly GatewayModel[]): { ids: string[]; defaultModel: string } | undefined {
   const selection = defaultModelSelection(catalog)
   if (selection.ids.length === 0 || !selection.defaultModel) return undefined
@@ -176,7 +173,6 @@ export function toOAuthCredential(grant: Grant, credentials: Credentials): OAuth
     methodID: OAUTH_METHOD_ID,
     refresh: grant.refreshToken || 'gooftoken',
     access: credentials.key,
-    // 0 表示 OpenCode 不主动刷新；Key 由 GoofToken 账号 provision 管理。
     expires: 0,
     metadata: {
       gatewayBaseUrl: credentials.gatewayBaseUrl,

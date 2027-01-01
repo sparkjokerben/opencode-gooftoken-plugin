@@ -1,4 +1,3 @@
-/** OpenCode 1.x 兼容入口（尽力支持）：设备授权/API Key 登录 + provider 配置与默认模型。 */
 import type { GatewayModel, GoofTokenService } from '../../gooftoken-harness-core/src/index.js'
 import { buildLoginInstructions, buildV1ProviderConfig, recommendedSelection, resolveDefaultModel, selectionMatchesCatalog } from './adapter.js'
 import { API_KEY_ENV, PROVIDER_ID } from './constants.js'

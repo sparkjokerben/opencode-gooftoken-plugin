@@ -1,4 +1,3 @@
-/** OpenCode 2 服务端插件：GoofToken 集成登录、模型目录、额度、搜索与 RPC。 */
 import { Integration, Model, Plugin, Provider } from '@opencode/plugin'
 import {
   formatLoginChallenge,

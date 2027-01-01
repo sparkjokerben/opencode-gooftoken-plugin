@@ -1,8 +1,3 @@
-/**
- * OpenCode is provided by the host at runtime. These declarations keep this
- * package typecheckable without depending on the host's own SDK package.
- * The real module surface is validated when the plugin runs inside OpenCode.
- */
 declare module '@opencode/plugin' {
   export const Plugin: any
   export const Integration: any

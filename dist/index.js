@@ -6,11 +6,9 @@ import { dirname } from "node:path";
 import "node:child_process";
 import "node:readline";
 // ../gooftoken-harness-core/src/constants.ts
-/** Official deployment defaults shared by every GoofToken harness plugin. */
 var GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud";
 var GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud";
 var GOOFTOKEN_SEARCH_MODEL = "gt-search";
-/** Official OIDC public native client ids keyed by harness id. */
 var HARNESS_CLIENT_IDS = {
 	dsh: "dsh-gooftoken-plugin",
 	opencode: "opencode-gooftoken-plugin",
@@ -20,7 +18,6 @@ var HARNESS_CLIENT_IDS = {
 	"vscode-copilot": "vscode-copilot-gooftoken-plugin",
 	cursor: "cursor-gooftoken-plugin"
 };
-/** Resolve a harness default client id; unknown harnesses use `<harness>-gooftoken-plugin`. */
 function clientIdForHarness(harness) {
 	const key = harness.trim();
 	if (!key) return HARNESS_CLIENT_IDS.dsh;
@@ -42,7 +39,6 @@ var DEFAULT_SCOPES = [
 var GoofTokenError = class extends Error {
 	code;
 	status;
-	/** OAuth/OIDC protocol error code such as `authorization_pending` or `invalid_grant`. */
 	oauthError;
 	constructor(code, message, options = {}) {
 		super(message, options.cause === void 0 ? void 0 : { cause: options.cause });
@@ -63,7 +59,6 @@ var silentLogger = {
 	error: () => void 0
 };
 // ../gooftoken-harness-core/src/config.ts
-/** Deployment configuration with official defaults and loopback-only overrides. */
 function nonEmpty(value) {
 	const text = value?.trim();
 	return text ? text : void 0;
@@ -85,7 +80,6 @@ function readUrl(raw, code) {
 	if (url.protocol === "http:" && !isLoopbackHostname(url.hostname)) throw new GoofTokenError("CONFIG_INVALID", `${code} 只有 loopback 可以使用 http`);
 	return text.replace(/\/+$/, "");
 }
-/** Resolve config from explicit overrides, env vars and official defaults. */
 function resolveConfig(overrides = {}) {
 	const issuerUrl = readUrl(overrides.issuerUrl ?? process.env.GOOFTOKEN_ISSUER, "issuerUrl");
 	const gatewayUrl = readUrl(overrides.gatewayUrl ?? process.env.GOOFTOKEN_GATEWAY, "gatewayUrl");
@@ -108,14 +102,12 @@ function stateRoot() {
 	const home = process.env.HOME?.trim() || process.env.USERPROFILE?.trim();
 	return home ? `${home.replace(/[\\/]+$/, "")}/.gooftoken` : ".gooftoken";
 }
-/** Default per-harness state path, overridable through GOOFTOKEN_STATE. */
 function defaultStatePath(harness) {
 	const explicit = process.env.GOOFTOKEN_STATE?.trim();
 	if (explicit) return explicit;
 	return `${stateRoot()}/${harness}/state.json`;
 }
 // ../gooftoken-harness-core/src/state.ts
-/** Durable per-harness state: grant, pending login, account and API key. */
 function isDict$6(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -212,7 +204,6 @@ function parseState(value) {
 		selection: parseSelection(value.selection)
 	};
 }
-/** Remove undefined values so hand-edited files stay stable. */
 function jsonValue(value) {
 	if (Array.isArray(value)) return value.map(jsonValue);
 	if (value !== null && typeof value === "object") {
@@ -222,7 +213,6 @@ function jsonValue(value) {
 	}
 	return value;
 }
-/** JSON file store with 0600 permissions and atomic replacement. */
 function createFileStore(path) {
 	let writeChain = Promise.resolve();
 	const readState = async () => {
@@ -272,7 +262,6 @@ function createFileStore(path) {
 	};
 }
 // ../gooftoken-harness-core/src/oidc.ts
-/** OIDC native client for RFC 8628 device authorization. */
 function formPost(endpoint, form, fetchImpl, timeoutMs) {
 	return (async () => {
 		let response;
@@ -452,14 +441,12 @@ function createOidcClient(deps) {
 	};
 }
 // ../gooftoken-harness-core/src/account.ts
-/** GoofToken account identity helpers. */
 function isDict$4(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 function readString$5(value) {
 	return typeof value === "string" && value.trim() ? value.trim() : void 0;
 }
-/** Read OIDC userinfo claims for a grant. */
 async function fetchUserInfo(grant, options = {}) {
 	const response = await (options.fetch ?? globalThis.fetch)(`${grant.issuer.replace(/\/+$/, "")}${USERINFO_PATH}`, {
 		headers: {
@@ -480,7 +467,6 @@ async function fetchUserInfo(grant, options = {}) {
 	};
 }
 // ../gooftoken-harness-core/src/provision.ts
-/** Server-issued GoofToken AI API key provisioning. */
 function isDict$3(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -502,7 +488,6 @@ function sleep(ms) {
 		setTimeout(resolve, ms);
 	});
 }
-/** Exchange a valid OIDC grant for the account's dedicated AI API key. */
 async function provisionAccount(grant, deps = {}) {
 	const fetchImpl = deps.fetch ?? globalThis.fetch;
 	const timeoutMs = deps.timeoutMs ?? 15e3;
@@ -626,7 +611,6 @@ async function fetchGatewayModels(gatewayBaseUrl, apiKey, options = {}) {
 	}
 	return out;
 }
-/** Group callable ids by base model and quality grade, preserving server order. */
 function groupModels(models) {
 	const groups = /* @__PURE__ */ new Map();
 	for (const model of models) {
@@ -670,7 +654,6 @@ function pickDefaultModel(models, selectedIds, preferred = "") {
 function preferredGrade(group) {
 	return group.grades.includes(2) ? 2 : group.grades.find((grade) => grade > 0) ?? 0;
 }
-/** Recommended selection used when the user does not choose explicitly. */
 function defaultModelSelection(models, preferred = "") {
 	const ids = groupModels(models).flatMap((group) => {
 		const grade = preferredGrade(group);
@@ -703,7 +686,6 @@ function stringList(value) {
 	if (!Array.isArray(value)) return [];
 	return value.filter((item) => typeof item === "string").map((item) => item.trim().toLowerCase()).filter(Boolean);
 }
-/** Catalog capability metadata → input modalities. */
 function modelInput(model) {
 	if (isDict$2(model.modalities)) {
 		const declared = stringList(model.modalities.input);
@@ -783,7 +765,6 @@ var GatewayUsageError = class extends Error {
 		this.status = status;
 	}
 };
-/** Fetch the account's billing state with an AI API key. */
 async function fetchGatewayUsage(gatewayBaseUrl, apiKey, options = {}) {
 	const fetchImpl = options.fetch ?? globalThis.fetch;
 	const url = `${gatewayBaseUrl.replace(/\/+$/, "")}/v1/usage`;
@@ -830,17 +811,12 @@ async function fetchGatewayUsage(gatewayBaseUrl, apiKey, options = {}) {
 	};
 }
 // ../gooftoken-harness-core/src/search.ts
-/** GoofToken native web search through the `gt-search` gateway model. */
 function isDict(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 function readString$1(value) {
 	return typeof value === "string" && value.trim() ? value.trim() : void 0;
 }
-/**
-* Run one search through the gateway's DSH-native web_search adapter.
-* The gateway requires the Anthropic native web_search tool and rejects streaming.
-*/
 async function searchWeb(gatewayBaseUrl, apiKey, query, options = {}) {
 	const text = query.trim();
 	if (!text) throw new GoofTokenError("SEARCH_FAILED", "搜索关键词不能为空。");
@@ -912,7 +888,6 @@ async function searchWeb(gatewayBaseUrl, apiKey, query, options = {}) {
 	};
 }
 // ../gooftoken-harness-core/src/service.ts
-/** High-level GoofToken operations shared by every harness adapter. */
 var LOGIN_REFRESH_MARGIN_MS = 6e4;
 var MAX_TRANSIENT_LOGIN_FAILURES = 8;
 function sleepDefault(ms) {
@@ -940,7 +915,6 @@ function oauthCodeOf(error) {
 function isTransient(error) {
 	return isTransientOidcFailure(error);
 }
-/** Coalesce a login attempt's account details without dropping existing claims. */
 function mergeAccount(current, incoming) {
 	const next = { ...current };
 	for (const [key, value] of Object.entries(incoming)) if (value !== void 0 && value !== "") next[key] = value;
@@ -1020,7 +994,6 @@ var GoofTokenService = class {
 			pendingLogin: pending
 		});
 	}
-	/** One polling attempt; safe to call repeatedly from an agent or status loop. */
 	async pollLogin() {
 		const state = await this.store.read();
 		const pending = state.pendingLogin;
@@ -1149,7 +1122,6 @@ var GoofTokenService = class {
 			account
 		};
 	}
-	/** Wait for device authorization; useful for CLI and interactive commands. */
 	async waitForLogin(options = {}) {
 		const state = await this.store.read();
 		if (state.pendingLogin && state.pendingLogin.expiresAt > this.now()) await options.onChallenge?.(challengeOf(state));
@@ -1178,7 +1150,6 @@ var GoofTokenService = class {
 		}
 		throw new GoofTokenError("LOGIN_EXPIRED", "登录超时：短码已过期或网络中断，请重新登录。");
 	}
-	/** Device-code request can be retried safely: no code has been issued yet. */
 	async startDeviceWithRetry() {
 		let lastError;
 		for (let attempt = 0; attempt < 3; attempt += 1) try {
@@ -1198,7 +1169,6 @@ var GoofTokenService = class {
 		delete next.pendingLogin;
 		await this.store.write(next);
 	}
-	/** Resolve a usable grant, refreshing it shortly before expiry. */
 	async ensureGrant() {
 		const state = await this.store.read();
 		const grant = state.grant;
@@ -1231,7 +1201,6 @@ var GoofTokenService = class {
 		this.log.debug("GoofToken access token 已刷新");
 		return next;
 	}
-	/** Force a refresh even when the access token has not reached the expiry margin. */
 	async refreshGrantNow() {
 		const state = await this.store.read();
 		const grant = state.grant;
@@ -1256,7 +1225,6 @@ var GoofTokenService = class {
 		});
 		return next;
 	}
-	/** Manual key path used when the server does not expose provisioning. */
 	async setManualCredential(apiKey, gatewayBaseUrl) {
 		const key = apiKey.trim();
 		if (!key) throw new GoofTokenError("SETUP_INVALID", "API Key 不能为空。");
@@ -1291,10 +1259,6 @@ var GoofTokenService = class {
 			account: (await this.store.read()).account
 		};
 	}
-	/**
-	* Ensure a provisioned (or manual) key exists and return it.
-	* Auto provisioning is idempotent on the server and reuses the user's key.
-	*/
 	async ensureCredentials() {
 		const state = await this.store.read();
 		if (state.credential?.value) return {
@@ -1410,7 +1374,6 @@ var GoofTokenService = class {
 		};
 		return usage;
 	}
-	/** Catalog + a valid model selection, provisioning credentials when needed. */
 	async setupSnapshot(ids, preferred = "") {
 		const credentials = await this.ensureCredentials();
 		const catalog = await this.models();
@@ -1477,14 +1440,12 @@ var GoofTokenService = class {
 		await this.store.clear();
 		this.invalidateCaches();
 	}
-	/** Drop process-local caches after login, logout or credential changes. */
 	invalidateCaches() {
 		this.modelsCache = null;
 		this.usageCache = null;
 	}
 };
 // ../gooftoken-harness-core/src/format.ts
-/** Human-readable text used by CLIs, status lines and simple panels. */
 function cny(value) {
 	if (value === void 0 || !Number.isFinite(value)) return "—";
 	return `¥${value.toFixed(2)}`;
@@ -1597,7 +1558,6 @@ function formatSearchResults(response) {
 	return lines.join("\n");
 }
 // src/adapter.ts
-/** OpenCode 2 配置形状的纯映射；不依赖 OpenCode 运行时，便于单测。 */
 function formatOpenCodeStatus(status) {
 	const lines = formatStatus(status);
 	if (status.credential && !status.loggedIn) lines[0] = "GoofToken：已通过 API Key 连接";
@@ -1638,14 +1598,12 @@ function toModelOverlay(model) {
 		}
 	};
 }
-/** 返回 OpenCode 默认模型 ID；没有可用的核心选择时为 undefined。 */
 function resolveDefaultModel(catalog, selection) {
 	if (!selection) return void 0;
 	const available = new Set(catalog.map((model) => model.id));
 	if (selection.defaultModel && available.has(selection.defaultModel)) return selection.defaultModel;
 	return selection.ids.find((id) => available.has(id));
 }
-/** 首次登录后推荐档位；目录为空时返回 undefined。 */
 function recommendedSelection(catalog) {
 	const selection = defaultModelSelection(catalog);
 	if (selection.ids.length === 0 || !selection.defaultModel) return void 0;
@@ -1750,7 +1708,6 @@ function createService(options, fetchImpl) {
 	});
 }
 // src/index.ts
-/** OpenCode 2 服务端插件：GoofToken 集成登录、模型目录、额度、搜索与 RPC。 */
 function loadCatalogForState(service, state) {
 	if (!state.credential) return Promise.resolve([]);
 	return service.models().catch(() => []);
